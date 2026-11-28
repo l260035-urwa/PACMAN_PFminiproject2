@@ -1,92 +1,48 @@
-# PACMAN_PFminiproject2
-# Pac-Man — PF Mini Project
+# Pac-Man (Programming Fundamentals Mini-Project)
 
-## About the Project
+A classic 2D arcade Pac-Man game built in C++ using the **SFML 3** graphics library. The player navigates a grid-based maze loaded from an external text file, collects pellets and power pellets, avoids four distinct ghosts, and aims to clear the board before running out of lives.
 
-We are developing a Pac-Man game using C++ and SFML 3.1.0 as part of our Programming Fundamentals mini project.
+## Team Members & Contributions
 
-The game is built in Visual Studio 2022. We are developing it feature by feature, using separate classes and files to keep the code organized.
-
-## Team Members
-
-| Name | Roll Number |
-|---|---|
-| Kashaf Ul Iman | 26L-0011 |
-| Urwa Baig | 26L-0035 |
-
-## Technologies Used
-- C++
-- SFML 3.1.0
-- Visual Studio 2022
-- GitHub
-
-## Project Files
-
-- `main.cpp` — Main game window, input handling and game loop.
-- `Maze.h` and `Maze.cpp` — Maze class, file loading, drawing and wall detection.
-- `Player.h` and `Player.cpp` — Player position, direction and movement.
-- `maze.txt` — Stores the maze layout and starting positions.
+| Name | Roll Number | GitHub Username | Assigned Features |
+| :--- | :--- | :--- | :--- |
+| Urwa Baig | [Your Roll No] | [Your GitHub] | Feature 5 (Ghost AI & Collisions), Feature 6 (HUD, Win/Loss & Restart), Feature 9 (Documentation) |
+| Kashaf-Ul-Iman | [Roll No] | Kashaf-Ul-Iman | [Features 1–4 / Assigned Parts] |
+| [Member 3 Name] | [Roll No] | [GitHub Username] | [Assigned Parts] |
 
 ## Features Implemented
 
-### Feature 1 — Game Window and Game Loop
-- Created the game window using SFML.
-- Added the main game loop.
-- Added window closing functionality.
-- Organized the program into input, update and drawing functions.
-- Set the frame rate to 60 FPS.
+1. **Game Window & Loop (Feature 1):** Configured a `570 x 680` SFML window running at 60 FPS with event polling and frame updates.
+2. **File-Based Maze Loading (Feature 2):** Dynamically loads the `21 x 19` grid layout from `maze.txt`, rendering walls (`#`), regular pellets (`.`), power pellets (`O`), and spawn positions (`P` and `G`).
+3. **Player Movement & Wall Collision (Feature 3):** Smooth grid-aligned movement for Pac-Man with pre-turn wall checking so the player never clips through walls.
+4. **Pellet Collection & Scoring (Feature 4):** Eating regular pellets awards **10 points** and eating power pellets awards **50 points** while triggering frightened mode.
+5. **Ghost AI & Frightened Mode (Feature 5):** Implemented four ghosts using parallel arrays. Ghosts `0` and `2` act as chasers using Manhattan distance with strict tie-breaking (`Up, Left, Down, Right`), while Ghosts `1` and `3` wander randomly without reversing at intersections. Power pellets turn all ghosts blue for **5 seconds** at reduced speed, allowing Pac-Man to eat them for **200 points** each. Both same-cell and cell-swap collisions are detected.
+6. **Lives, HUD & End-Game Screens (Feature 6):** Displays real-time **Score** and **Lives** (starting at 3) in the bottom HUD strip, freezes gameplay upon **You Win** or **Game Over**, and supports instant game reset.
 
-### Feature 2 — Maze Loading and Rendering
-- Maze is loaded from `maze.txt` instead of being written directly into the code.
-- Reads the number of rows and columns from the first line.
-- Stores the maze in a 2D character array.
-- Uses nested loops to draw walls, pellets and power pellets.
-- Uses `P` to identify the player starting position.
-- Uses `G` to identify the four ghost starting positions.
-- Added checks for invalid maze dimensions, incorrect symbols and missing files.
+## Controls
 
-**Maze symbols:**
+| Key | Action |
+| :--- | :--- |
+| **W / Up Arrow** | Move Up |
+| **S / Down Arrow** | Move Down |
+| **A / Left Arrow** | Move Left |
+| **D / Right Arrow** | Move Right |
+| **R** | Restart game after Win or Game Over |
+| **Esc** | Exit the game |
 
-| Symbol | Meaning |
-|---|---|
-| `#` | Wall |
-| `.` | Pellet |
-| `O` | Power pellet |
-| `-` | Empty path |
-| `P` | Player start |
-| `G` | Ghost start |
+## Project Structure
 
-### Feature 3 — Player Movement
-- Created a separate `Player` class using `Player.h` and `Player.cpp`.
-- Added direction values from 0 to 4.
-- Added arrow key and W/A/S/D controls.
-- Player moves one cell every 8 frames.
-- Player continues moving after the key is released.
-- Added wall detection to prevent the player from entering walls.
-- Direction changes towards walls are ignored.
+1. `main.cpp` manages the main SFML window, input handling, game loop, HUD text, and end-game overlays.
+2. `Maze.h` and `Maze.cpp` handle loading `maze.txt`, validating characters, rendering tiles, and tracking remaining pellets.
+3. `Player.h` and `Player.cpp` manage Pac-Man's grid position, direction changes, wall checks, and rendering.
+4. `Ghost.h` and `Ghost.cpp` control the four ghosts' parallel arrays, chaser and wanderer AI, frightened timer, collision checks, and rendering.
+5. `maze.txt` stores the `21 x 19` level map layout.
 
-## GitHub Commit History
+## How to Build and Run
 
-The following commits document the changes made during development:
-
-| Commit | Changes
-| Updated main game loop and maze integration | Updated `main.cpp` to connect the game loop with maze loading and rendering. |
-| Implemented maze loading and rendering | Added `Maze.cpp`, `Maze.h` and `maze.txt` to load and display the maze. |
-| Added Player class | Created `Player.h` and `Player.cpp` for player position, direction and movement functions. |
-| Integrated player movement | Updated `main.cpp` to handle keyboard input, player updates and drawing. |
-| Added wall detection declaration | Updated `Maze.h` with the `isWall()` function. 
-| Implemented wall detection | Updated `Maze.cpp` to check whether a position is a wall or outside the maze boundaries. |
-| Added project documentation | Updated this README with the project details, features and development history. |
-
-## Running the Project
-
-1. Open `PacMan.sln` in Visual Studio 2022.
-2. Make sure the configuration is set to Debug and x64.
-3. Ensure SFML 3.1.0 is configured correctly.
-4. Make sure `maze.txt` is available in the game's working directory.
-5. Build the solution.
-6. Run the game using Ctrl + F5.
-
-## Current Progress
-
-Features 1, 2 and 3 have been implemented and tested.
+1. **Prerequisites:** Install **Visual Studio 2022/2026** with the Desktop Development with C++ workload and **SFML 3.0+**.
+2. **Clone the Repository:** Download or clone `PACMAN_PFminiproject2` to your local machine.
+3. **Configure SFML Paths:** Open `PacMan.sln` in Visual Studio and ensure **C/C++ -> General -> Additional Include Directories** points to your SFML `include` folder and **Linker -> General -> Additional Library Directories** points to your SFML `lib` folder.
+4. **Copy DLLs & Maze File:** Make sure `maze.txt` and the required SFML `.dll` files are present in the working/executable directory.
+5. **Run:** Press `Ctrl + F5` in Visual Studio to build and launch the game.
+6.
