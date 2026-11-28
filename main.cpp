@@ -3,9 +3,12 @@
 #include <optional>
 #include <iostream>
 #include <vector>
+#include<cstdlib>
+#include<ctime>
 
 #include "Maze.h"
 #include "Player.h"
+#include "Ghost.h"
 
 // FEATURE 3: PLAYER INPUT
 void handleInput(
@@ -53,8 +56,11 @@ void handleInput(
 
 // FEATURE 3: UPDATE PLAYER MOVEMENT
 //Featuure 4 :edited to modify maze,update score,pelletcounter,activate ghost turning blue and restating timer
-void updateGame(Player& player, Maze& maze,int& score,int& remainingPellets, bool& ghostBlue, sf::Clock& powerClock)
+void updateGame(Player& player, Maze& maze,Ghost& ghosts,int& score,int& remainingPellets,int& lives, bool& ghostBlue, sf::Clock& powerClock)
 {
+    sf::Vector2i oldPlayerPos = player.getPosition();
+    sf::Vector2i oldGhostPos[4];
+    ghosts.copyPositions(oldGhostPos);
     player.update(maze);
     //now we'll get te position of pacman and chck if it has collected pellet and then update score accordingly
     sf::Vector2i pos = player.getPosition();
@@ -73,7 +79,18 @@ void updateGame(Player& player, Maze& maze,int& score,int& remainingPellets, boo
     }
     if (remainingPellets == 0)
         std::cout << "Congratulations! You collected all pellets!\n";
-
+    //check collisions after ghost moves
+    if (ghosts.checkCollisions(player, maze, ghostBlue, oldPlayerPos,oldGhostPos, score)) {
+        lives--;
+        std::cout << "Caught by ghost! Lives left: " << lives << '\n';
+        return;
+    }
+    ghosts.update(maze, player.getPosition(), ghostBlue, powerClock);
+    if (ghosts.checkCollisions(player, maze, ghostBlue, oldPlayerPos, oldGhostPos, score))
+    {
+        lives--;
+        std::cout << "Caught by ghost! Lives left: " << lives << '\n';
+    }
 }
 
 // FEATURE 2 AND 3: DRAW GAME
@@ -81,76 +98,47 @@ void drawGame(
     sf::RenderWindow& window,
     Maze& maze,
     Player& player,
-    const std::vector<sf::Vector2i>& ghostStarts)
+    Ghost& ghosts,
+    bool ghostBlue)
 {
     window.clear(sf::Color::Black);
 
     maze.draw(window);
 
     player.draw(window);
-
-    // Draw four ghosts at their starting positions
-    std::vector<sf::Color> ghostColors =
-    {
-        sf::Color::Red,
-        sf::Color::Magenta,
-        sf::Color::Cyan,
-        sf::Color(255, 165, 0)
-    };
-
-    sf::CircleShape ghost(12.0f);
-
-    for (std::size_t i = 0; i < ghostStarts.size(); i++)
-    {
-        ghost.setPosition(
-            sf::Vector2f(
-                ghostStarts[i].x * 30.0f + 3.0f,
-                ghostStarts[i].y * 30.0f + 3.0f
-            )
-        );
-
-        ghost.setFillColor(ghostColors[i % ghostColors.size()]);
-
-        window.draw(ghost);
-    }
-
+    ghosts.draw(window, ghostBlue);
     window.display();
 }
 
 int main()
 {
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
     // Create game window
     sf::RenderWindow window(
         sf::VideoMode({ 570, 680 }),
-        "PacMan"
-    );
-
+        "PacMan");
     window.setFramerateLimit(60);
-
     // Load maze from maze.txt
     Maze maze;
-
     if (!maze.loadFromFile("maze.txt"))
     {
         std::cerr << "ERROR: Could not load maze.txt. Game cannot start.\n";
         return 1;
     }
-
     // Create player at the P position
     Player player;
 
     player.setPosition(maze.getPlayerStart());
-
-    // Load ghost starting positions
-    std::vector<sf::Vector2i> ghostStarts =
-        maze.getGhostStarts();
-
+    Ghost ghosts;
+    ghosts.setPositions(maze.getGhostStarts());
+   
     sf::Clock clock;
     sf::Clock powerClock;
+    int lives = 3;
     int score = 0;
     int remainingPellets = maze.countPellets();
     bool ghostBlue = false;
-    // MAIN GAME LOOP
+    //main loop
     while (window.isOpen())
     {
         handleInput(window, player, maze);
@@ -158,9 +146,9 @@ int main()
         if (!window.isOpen())
             break;
 
-        updateGame(player, maze,score,remainingPellets,ghostBlue,powerClock);
+        updateGame(player, maze,ghosts,score,remainingPellets,lives, ghostBlue,powerClock);
 
-        drawGame(window, maze, player, ghostStarts);
+        drawGame(window, maze, player,ghosts,ghostBlue);
     }
 
     return 0;
