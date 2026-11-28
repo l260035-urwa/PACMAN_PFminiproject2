@@ -189,4 +189,33 @@ int Maze::countPellets() const {
     }
     return count;
 }
+// FEATURE 8: GET CURRENT MAZE LAYOUT
+const std::vector<std::vector<char>>& Maze::getLayout() const
+{
+    return mazeLayout;
+}
+
+
+// FEATURE 8: RESTORE SAVED MAZE LAYOUT
+void Maze::setLayout(const std::vector<std::vector<char>>& layout)
+{
+    if (layout.size() != 21)
+    {
+        std::cerr << "Error: Saved maze must contain 21 rows.\n";
+        return;
+    }
+
+    for (const auto& row : layout)
+    {
+        if (row.size() != 19)
+        {
+            std::cerr << "Error: Saved maze must contain 19 columns.\n";
+            return;
+        }
+    }
+
+    mazeLayout = layout;
+    rows = 21;
+    cols = 19;
+}
 

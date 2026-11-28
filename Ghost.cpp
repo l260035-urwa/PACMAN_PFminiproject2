@@ -21,6 +21,21 @@ void Ghost::setPositions(const std::vector<sf::Vector2i>& starts) {
 		directions[i] = 0;
 	}
 }
+// FEATURE 8: RESTORE SAVED GHOST POSITIONS
+void Ghost::restorePositions(
+    const std::vector<sf::Vector2i>& savedPositions)
+{
+    if (savedPositions.size() != 4) {
+        return;
+    }
+
+    for (int i = 0; i < num_ghosts; i++) {
+        positions[i] = savedPositions[i];
+        directions[i] = 0;
+    }
+
+    frameCounter = 0;
+}
 void Ghost::resetPositions() {
 	for (int i = 0;i < num_ghosts;i++){
 		positions[i]=startpositions[i];
@@ -170,27 +185,70 @@ bool Ghost::checkCollisions(Player& player, const Maze& maze, bool& ghostBlue,
 
 void Ghost::draw(sf::RenderWindow& window, bool ghostBlue)
 {
-    sf::Color ghostColors[num_ghosts] = {
+    sf::Color ghostColors[4] = {
         sf::Color::Red,
-        sf::Color::Magenta,
+        sf::Color(255, 105, 180),
         sf::Color::Cyan,
         sf::Color(255, 165, 0)
     };
 
-    sf::CircleShape shape(12.0f);
-
     for (int i = 0; i < num_ghosts; i++)
     {
-        shape.setPosition(sf::Vector2f(
-            positions[i].x * tileSize + 3.0f,
-            positions[i].y * tileSize + 3.0f
-        ));
+        float x = positions[i].x * tileSize;
+        float y = positions[i].y * tileSize;
 
-        if (ghostBlue)
-            shape.setFillColor(sf::Color::Blue);
-        else
-            shape.setFillColor(ghostColors[i]);
+        // Use blue colour during power mode
+        sf::Color bodyColor = ghostBlue
+            ? sf::Color::Blue
+            : ghostColors[i];
 
-        window.draw(shape);
+        // Create the classic Pac-Man ghost body
+        sf::ConvexShape ghostBody;
+        ghostBody.setPointCount(13);
+
+        ghostBody.setPoint(0, sf::Vector2f(1, 27));
+        ghostBody.setPoint(1, sf::Vector2f(1, 12));
+        ghostBody.setPoint(2, sf::Vector2f(4, 6));
+        ghostBody.setPoint(3, sf::Vector2f(9, 2));
+        ghostBody.setPoint(4, sf::Vector2f(15, 0));
+        ghostBody.setPoint(5, sf::Vector2f(21, 2));
+        ghostBody.setPoint(6, sf::Vector2f(26, 6));
+        ghostBody.setPoint(7, sf::Vector2f(29, 12));
+        ghostBody.setPoint(8, sf::Vector2f(29, 27));
+        ghostBody.setPoint(9, sf::Vector2f(22, 22));
+        ghostBody.setPoint(10, sf::Vector2f(15, 27));
+        ghostBody.setPoint(11, sf::Vector2f(8, 22));
+        ghostBody.setPoint(12, sf::Vector2f(1, 27));
+
+        ghostBody.setFillColor(bodyColor);
+        ghostBody.setPosition(sf::Vector2f(x, y));
+
+        window.draw(ghostBody);
+
+        // Draw the two white eyes
+        sf::CircleShape leftEye(4.0f);
+        sf::CircleShape rightEye(4.0f);
+
+        leftEye.setFillColor(sf::Color::White);
+        rightEye.setFillColor(sf::Color::White);
+
+        leftEye.setPosition(sf::Vector2f(x + 7, y + 10));
+        rightEye.setPosition(sf::Vector2f(x + 19, y + 10));
+
+        window.draw(leftEye);
+        window.draw(rightEye);
+
+        // Draw dark pupils
+        sf::CircleShape leftPupil(1.8f);
+        sf::CircleShape rightPupil(1.8f);
+
+        leftPupil.setFillColor(sf::Color::Black);
+        rightPupil.setFillColor(sf::Color::Black);
+
+        leftPupil.setPosition(sf::Vector2f(x + 9, y + 12));
+        rightPupil.setPosition(sf::Vector2f(x + 21, y + 12));
+
+        window.draw(leftPupil);
+        window.draw(rightPupil);
     }
 }

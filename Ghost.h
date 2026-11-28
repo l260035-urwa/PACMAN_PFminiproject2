@@ -18,6 +18,7 @@ private:
 public:
 	Ghost();
 	void setPositions(const std::vector<sf::Vector2i>& start);
+	void restorePositions(const std::vector<sf::Vector2i>& savedPositions);
 	void resetPositions();
 	void update(const Maze& maze, sf::Vector2i playerPos, bool& ghostBlue, sf::Clock& powerClock);
 	bool checkCollisions(Player& player,const Maze& maze, bool& ghostBlue

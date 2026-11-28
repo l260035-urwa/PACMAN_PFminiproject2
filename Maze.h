@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <SFML/Graphics.hpp>
@@ -28,7 +27,13 @@ public:
     std::vector<sf::Vector2i> getGhostStarts() const;
 
     bool isWall(int col, int row) const;
-    //for feature 4(pellets&power pellets)
+
+    // FEATURE 4: PELLETS AND POWER PELLETS
     char collectPellet(int col, int row);
     int countPellets() const;
+
+    // FEATURE 8: SAVE AND RESTORE MAZE
+    const std::vector<std::vector<char>>& getLayout() const;
+
+    void setLayout(const std::vector<std::vector<char>>& layout);
 };
