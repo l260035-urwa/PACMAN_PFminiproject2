@@ -6,9 +6,9 @@ A classic 2D arcade Pac-Man game built in C++ using the **SFML 3** graphics libr
 
 | Name | Roll Number | GitHub Username | Assigned Features |
 | :--- | :--- | :--- | :--- |
-| Urwa Baig | [Your Roll No] | [Your GitHub] | Feature 5 (Ghost AI & Collisions), Feature 6 (HUD, Win/Loss & Restart), Feature 9 (Documentation) |
-| Kashaf-Ul-Iman | [Roll No] | Kashaf-Ul-Iman | [Features 1–4 / Assigned Parts] |
-| [Member 3 Name] | [Roll No] | [GitHub Username] | [Assigned Parts] |
+| Urwa Baig | 26L-0035 | l260035-urwa | Feature 4,5,6,9,10 |
+| Kashaf-Ul-Iman | 26L-0011 | Kashaf-Ul-Iman | [Features 1,2,3,7,8,9,10] |
+
 
 ## Features Implemented
 
