@@ -112,7 +112,7 @@ void Maze::draw(sf::RenderWindow& window)
         for (int col = 0; col < cols; col++)
         {
             float x = col * tileSize;
-            float y = row * tileSize;
+            float y = row * tileSize + 50.0f;
 
             char cell = mazeLayout[row][col];
 

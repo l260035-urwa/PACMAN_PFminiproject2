@@ -68,7 +68,7 @@ void Player::draw(sf::RenderWindow& window)
 {
     shape.setPosition(
         sf::Vector2f(position.x * 30.0f + 3.0f,
-            position.y * 30.0f + 3.0f)
+            position.y * 30.0f + 53.0f)
     );
 
     window.draw(shape);

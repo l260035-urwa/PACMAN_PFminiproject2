@@ -456,7 +456,7 @@ void drawGame(
                 "Score: " + std::to_string(score) +
                 "          Lives: " + std::to_string(lives));
 
-            hudText.setPosition(sf::Vector2f(20.0f, 638.0f));
+            hudText.setPosition(sf::Vector2f(20.0f, 12.0f));
 
             window.draw(hudText);
         }
@@ -471,7 +471,7 @@ void drawGame(
             overlay.setOutlineColor(
                 isWin ? sf::Color::Green : sf::Color::Red);
 
-            overlay.setPosition(sf::Vector2f(75.0f, 230.0f));
+            overlay.setPosition(sf::Vector2f(75.0f, 280.0f));
 
             window.draw(overlay);
 
@@ -484,7 +484,7 @@ void drawGame(
             titleText.setString(
                 isWin ? "YOU WIN!" : "GAME OVER");
 
-            titleText.setPosition(sf::Vector2f(175.0f, 245.0f));
+            titleText.setPosition(sf::Vector2f(175.0f, 295.0f));
 
             window.draw(titleText);
 
@@ -497,7 +497,7 @@ void drawGame(
                 "Final Score: " + std::to_string(score) +
                 "\nPress Enter to return to Menu");
 
-            infoText.setPosition(sf::Vector2f(135.0f, 305.0f));
+            infoText.setPosition(sf::Vector2f(135.0f, 355.0f));
 
             window.draw(infoText);
         }

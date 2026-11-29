@@ -195,7 +195,7 @@ void Ghost::draw(sf::RenderWindow& window, bool ghostBlue)
     for (int i = 0; i < num_ghosts; i++)
     {
         float x = positions[i].x * tileSize;
-        float y = positions[i].y * tileSize;
+        float y = positions[i].y * tileSize + 50.0f;
 
         // Use blue colour during power mode
         sf::Color bodyColor = ghostBlue
