@@ -71,6 +71,10 @@ void Ghost::update(const Maze& maze, sf::Vector2i playerPos, bool& ghostBlue, sf
     int dirOrder[4] = { 1, 3, 2, 4 };
     int dx[4] = { 0, -1, 0, 1 };
     int dy[4] = { -1, 0, 1, 0 };
+
+    //bonus
+    buildDistanceMap(maze, playerPos);
+    //bonus end
     for (int i = 0; i < num_ghosts; i++)
     {
         int opposite = getOppositeDirection(directions[i]);
@@ -124,10 +128,19 @@ void Ghost::update(const Maze& maze, sf::Vector2i playerPos, bool& ghostBlue, sf
                 }
                 if (!isValid)
                     continue;
-
                 int nextX = positions[i].x + dx[d];
                 int nextY = positions[i].y + dy[d];
-                int dist = std::abs(nextX - playerPos.x) + std::abs(nextY - playerPos.y);
+                int dist = 0;
+                if (i == 0)
+                {
+                    // Smart Ghost 0: uses walking distance map around walls
+                    dist = distMap[nextY][nextX];
+                }
+                else
+                {
+                    // Ghost 2: uses straight-line Manhattan distance
+                    dist = std::abs(nextX - playerPos.x) + std::abs(nextY - playerPos.y);
+                }
 
                 // Strictly '<' preserves tie-breaking order (Up > Left > Down > Right)
                 if (dist < minDist)
@@ -250,5 +263,87 @@ void Ghost::draw(sf::RenderWindow& window, bool ghostBlue)
 
         window.draw(leftPupil);
         window.draw(rightPupil);
+    }
+}
+//bonus
+void Ghost::buildDistanceMap(const Maze& maze, sf::Vector2i playerPos)
+{
+    // set every cell to 999
+    for (int r = 0; r < 21; r++)
+    {
+        for (int c = 0; c < 19; c++)
+        {
+            distMap[r][c] = 999;
+        }
+    }
+
+    // Set player's cell to 0 (playerPos.y = row, playerPos.x = col)
+    if (playerPos.y >= 0 && playerPos.y < 21 && playerPos.x >= 0 && playerPos.x < 19)
+    {
+        distMap[playerPos.y][playerPos.x] = 0;
+    }
+
+    int dRow[] = { -1, 0, 1, 0 };
+    int dCol[] = { 0, -1, 0, 1 };
+
+    // 2 & 3. Repeat passes over open cells until a complete pass changes nothing
+    bool changed = true;
+    while (changed)
+    {
+        changed = false;
+        for (int r = 0; r < 21; r++)
+        {
+            for (int c = 0; c < 19; c++)
+            {
+                // Walls never get a number
+                if (maze.isWall(c, r))
+                    continue;
+
+                for (int d = 0; d < 4; d++)
+                {
+                    int nr = r + dRow[d];
+                    int nc = c + dCol[d];
+
+                    if (nr >= 0 && nr < 21 && nc >= 0 && nc < 19 && !maze.isWall(nc, nr))
+                    {
+                        if (distMap[nr][nc] + 1 < distMap[r][c])
+                        {
+                            distMap[r][c] = distMap[nr][nc] + 1;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void Ghost::toggleDistanceMap()
+{
+    showDistanceMap = !showDistanceMap;
+}
+
+void Ghost::drawDistanceMap(sf::RenderWindow& window, const sf::Font& font) const
+{
+    if (!showDistanceMap)
+        return;
+
+    sf::Text numText(font);
+    numText.setCharacterSize(11);
+    numText.setFillColor(sf::Color(180, 255, 180));
+
+    for (int r = 0; r < 21; r++)
+    {
+        for (int c = 0; c < 19; c++)
+        {
+            // Only draw numbers on reachable open cells (walls stay 999)
+            if (distMap[r][c] < 999)
+            {
+                numText.setString(std::to_string(distMap[r][c]));
+                // +50.0f matches your top HUD vertical offset
+                numText.setPosition(sf::Vector2f(c * tileSize + 8.0f, r * tileSize + 58.0f));
+                window.draw(numText);
+            }
+        }
     }
 }

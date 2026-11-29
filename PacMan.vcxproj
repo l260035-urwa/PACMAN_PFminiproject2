@@ -143,6 +143,7 @@ sfml-window.lib
     <ClCompile Include="SaveGame.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Ghost.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Maze.h" />
     <ClInclude Include="Player.h" />

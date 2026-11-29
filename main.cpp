@@ -122,7 +122,7 @@ void continueGame(
 }
 
 
-// FEATURE 3 AND 7: HANDLE PLAYER INPUT
+// FEATURE 3,4,5,6, 7,bonus: HANDLE PLAYER INPUT
 void handleInput(
     sf::RenderWindow& window,
     Player& player,
@@ -147,7 +147,9 @@ void handleInput(
             event->getIf<sf::Event::KeyPressed>())
         {
             sf::Keyboard::Key key = keyPressed->code;
-
+            if (key == sf::Keyboard::Key::M) {
+                ghosts.toggleDistanceMap();
+            }
             // FEATURE 7: INPUT DEPENDS ON THE CURRENT GAME STATE
             switch (gameState)
             {
@@ -418,6 +420,7 @@ void drawGame(
 
         maze.draw(window);
         player.draw(window);
+        ghosts.drawDistanceMap(window, font);
         ghosts.draw(window, ghostBlue);
 
         // EXISTING SCORE AND LIVES HUD
@@ -538,6 +541,9 @@ int main()
     // CREATE GHOSTS
     Ghost ghosts;
     ghosts.setPositions(maze.getGhostStarts());
+    
+    //build distance map :bonus
+    ghosts.buildDistanceMap(maze, player.getPosition());
 
     // CREATE CLOCKS
     sf::Clock clock;

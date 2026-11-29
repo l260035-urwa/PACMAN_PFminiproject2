@@ -14,6 +14,9 @@ private:
 	int blueFramesPerMove = 16;
 	float tileSize = 30.0f;
 	int getOppositeDirection(int dir) const;
+	//for bonus:distance map
+	int distMap[21][19];
+	bool showDistanceMap = false;
 
 public:
 	Ghost();
@@ -25,5 +28,8 @@ public:
 	,sf::Vector2i oldPlayerPos, const sf::Vector2i oldGhostPos[num_ghosts], int& score);
 	void draw(sf::RenderWindow& window, bool ghostBlue);
 	void copyPositions(sf::Vector2i outPositions[num_ghosts]) const;
-
+	//for bonus:distance map
+	void buildDistanceMap(const Maze& maze, sf::Vector2i playerPos);
+	void toggleDistanceMap();
+	void drawDistanceMap(sf::RenderWindow& window, const sf::Font& font) const;
 };
